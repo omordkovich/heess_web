@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { BrandHero } from "@/components/BrandHero";
+import { RevealImage } from "@/components/RevealImage";
 import { ScrollPanImage } from "@/components/ScrollPanImage";
 import { pageMetadata } from "@/lib/seo";
 import image04 from "@/public/fahrer_01.webp";
 import bus20 from "@/public/fahrzeuge/bus_20.webp";
 import bus22 from "@/public/fahrzeuge/bus_22.webp";
+import bus49 from "@/public/fahrzeuge/bus_49.webp";
+import bus58 from "@/public/fahrzeuge/bus_58.webp";
 import bus76 from "@/public/fahrzeuge/bus_76.webp";
 import bus90 from "@/public/fahrzeuge/bus_90.webp";
 import bus92 from "@/public/fahrzeuge/bus_92.webp";
@@ -34,12 +37,14 @@ type Vehicle = {
 };
 
 const fleet: {
+  id: string;
   title: string;
   range: string;
   text: string;
   vehicles: Vehicle[];
 }[] = [
   {
+    id: "kleinbusse",
     title: "Kleinbusse",
     range: "20–22 Plätze",
     text: "Wendig und komfortabel – ideal für kleine Gruppen, Flughafentransfers und Vereinsfahrten.",
@@ -59,27 +64,48 @@ const fleet: {
     ],
   },
   {
-    title: "Doppelstockbusse",
+    id: "einstoeckige-reisebusse",
+    title: "Einstöckige Reisebusse",
+    range: "49–58 Plätze",
+    text: "Der klassische Reisebus auf einer Ebene – komfortabel für Tagesausflüge, Vereinsfahrten und Urlaubsreisen mittelgroßer Gruppen.",
+    vehicles: [
+      {
+        seats: 49,
+        name: "Einstöckiger Reisebus",
+        image: bus49,
+        alt: "Weißer einstöckiger Reisebus mit 49 Plätzen",
+      },
+      {
+        seats: 58,
+        name: "Einstöckiger Reisebus",
+        image: bus58,
+        alt: "Weißer einstöckiger Reisebus von Heeß mit 58 Plätzen",
+      },
+    ],
+  },
+  {
+    id: "doppelstoeckige-reisebusse",
+    title: "Doppelstöckige Reisebusse",
     range: "76–92 Plätze",
     text: "Viel Platz auf zwei Ebenen – für Schulfahrten, Betriebsausflüge und mehrtägige Reisen mit großen Gruppen.",
     vehicles: [
       {
         seats: 76,
-        name: "Doppelstock-Reisebus",
+        name: "Doppelstöckiger Reisebus",
         image: bus76,
-        alt: "Weiß-schwarzer Doppelstock-Reisebus mit 76 Plätzen",
+        alt: "Weiß-schwarzer doppelstöckiger Reisebus mit 76 Plätzen",
       },
       {
         seats: 90,
-        name: "Doppelstock-Reisebus",
+        name: "Doppelstöckiger Reisebus",
         image: bus90,
-        alt: "Weiß-schwarzer Doppelstock-Reisebus von Heeß mit 90 Plätzen",
+        alt: "Weiß-schwarzer doppelstöckiger Reisebus von Heeß mit 90 Plätzen",
       },
       {
         seats: 92,
-        name: "Doppelstock-Reisebus",
+        name: "Doppelstöckiger Reisebus",
         image: bus92,
-        alt: "Weiß-schwarzer Doppelstock-Reisebus von Heeß mit 92 Plätzen",
+        alt: "Weiß-schwarzer doppelstöckiger Reisebus von Heeß mit 92 Plätzen",
       },
     ],
   },
@@ -128,10 +154,10 @@ export default function FuhrparkPage() {
         </h2>
         <div className="mt-6 grid gap-12">
           {fleet.map((category) => (
-            <section key={category.title} aria-labelledby={category.title}>
+            <section key={category.title} aria-labelledby={category.id}>
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
                 <h3
-                  id={category.title}
+                  id={category.id}
                   className="font-serif text-2xl text-navy sm:text-3xl"
                 >
                   {category.title}
@@ -147,7 +173,7 @@ export default function FuhrparkPage() {
                     key={vehicle.seats}
                     className="flex flex-col overflow-hidden rounded-[24px] bg-sand"
                   >
-                    <Image
+                    <RevealImage
                       src={vehicle.image}
                       alt={vehicle.alt}
                       sizes="(min-width: 1280px) 400px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
@@ -162,23 +188,6 @@ export default function FuhrparkPage() {
                     <p className="mt-1 px-6 pb-6 text-muted">{vehicle.name}</p>
                   </li>
                 ))}
-                {category.vehicles.length % 3 !== 0 && (
-                  <li className="hidden flex-col justify-end rounded-[24px] bg-navy p-6 text-white lg:flex">
-                    <p className="font-serif text-2xl">
-                      Andere Größe gesucht?
-                    </p>
-                    <p className="mt-3 text-white/80">
-                      Sprechen Sie uns an – wir finden das passende Fahrzeug
-                      für Ihre Gruppe.
-                    </p>
-                    <Link
-                      href="/kontakt"
-                      className="mt-6 font-semibold text-sky hover:text-white"
-                    >
-                      Anfrage stellen →
-                    </Link>
-                  </li>
-                )}
               </ul>
             </section>
           ))}
