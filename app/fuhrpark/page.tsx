@@ -145,21 +145,21 @@ export default function FuhrparkPage() {
                 {category.vehicles.map((vehicle) => (
                   <li
                     key={vehicle.seats}
-                    className="flex flex-col overflow-hidden rounded-[24px] bg-sand p-6"
+                    className="flex flex-col overflow-hidden rounded-[24px] bg-sand"
                   >
                     <Image
                       src={vehicle.image}
                       alt={vehicle.alt}
                       sizes="(min-width: 1280px) 400px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                      className="h-auto w-full mix-blend-multiply"
+                      className="h-auto w-full"
                     />
-                    <div className="mt-4 flex items-baseline gap-2">
+                    <div className="flex items-baseline gap-2 px-6 pt-5">
                       <span className="font-serif text-4xl text-navy">
                         {vehicle.seats}
                       </span>
                       <span className="text-lg text-navy">Plätze</span>
                     </div>
-                    <p className="mt-1 text-muted">{vehicle.name}</p>
+                    <p className="mt-1 px-6 pb-6 text-muted">{vehicle.name}</p>
                   </li>
                 ))}
                 {category.vehicles.length % 3 !== 0 && (
