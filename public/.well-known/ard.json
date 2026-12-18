@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:heess-reisen.de:website:heess-reisen",
+      "displayName": "Heess Reisen GmbH – Busunternehmen in Troisdorf",
+      "type": "text/markdown",
+      "url": "https://heess-reisen.de/llms.txt",
+      "description": "Steckbrief des Busunternehmens Heess Reisen GmbH in Troisdorf: Reisebusse, Sprinter und VIP-Fahrzeuge mit Fahrer für Transfers, Ausflüge und Busreisen in NRW und Europa, mit Fuhrpark, Einsatzgebiet und Kontakt.",
+      "tags": ["Busunternehmen", "Busvermietung", "Reisebus", "Troisdorf", "Bonn", "Köln"],
+      "representativeQueries": [
+        "Busunternehmen in Troisdorf",
+        "Reisebus mit Fahrer mieten in Bonn oder Köln",
+        "Bus für Betriebsausflug oder Klassenfahrt im Rhein-Sieg-Kreis",
+        "Doppeldecker-Bus mieten in NRW"
+      ]
+    }
+  ]
+}
