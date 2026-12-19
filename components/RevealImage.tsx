@@ -4,9 +4,9 @@ import Image, { type ImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 // Leichte Bewegung, sobald das Bild ins Fenster scrollt: von 98 % auf
-// 100 % Größe und ein kleines Stück von rechts, ohne Einblenden. Beim
-// Hochscrollen läuft die Animation rückwärts, sobald das Bild den unteren
-// Fensterrand erreicht. Bilder einer Reihe bewegen sich gleichzeitig.
+// 100 % Größe und ein kleines Stück von rechts, ohne Einblenden. Sobald das
+// Bild die Kopfleiste oben oder den unteren Fensterrand erreicht, läuft die
+// Animation rückwärts. Bilder einer Reihe bewegen sich gleichzeitig.
 // Bei "Bewegung reduzieren" im System bleibt das Bild ruhig.
 export function RevealImage({ className = "", alt, ...props }: ImageProps) {
   const ref = useRef<HTMLImageElement>(null);
@@ -29,15 +29,27 @@ export function RevealImage({ className = "", alt, ...props }: ImageProps) {
       const down = y > lastY;
       lastY = y;
       const vh = window.innerHeight;
+      // Oben gilt die Unterkante der festen Kopfleiste als Rand
+      const edge = Math.max(
+        document.querySelector("header")?.getBoundingClientRect().bottom ?? 0,
+        0,
+      );
       const top = box.getBoundingClientRect().top;
       const bottom = top + img.offsetHeight;
 
-      // Beim Runterscrollen (und beim Laden) abspielen, sobald das Bild
-      // gut 10 % ins Fenster gekommen ist
-      if ((initial || down) && top < vh * 0.9) setVisible(true);
-      // Beim Hochscrollen zurückspielen, sobald die Unterkante des Bildes
-      // den unteren Fensterrand erreicht
-      else if (!initial && !down && bottom > vh) setVisible(false);
+      if (initial) {
+        setVisible(top < vh * 0.9 && bottom > edge + vh * 0.1);
+      } else if (down) {
+        // Runterscrollen: oben zurückspielen, sobald die Oberkante des Bildes
+        // die Kopfleiste erreicht; unten abspielen, sobald das Bild gut 10 %
+        // ins Fenster gekommen ist
+        if (top < edge) setVisible(false);
+        else if (top < vh * 0.9) setVisible(true);
+      } else {
+        // Hochscrollen: spiegelbildlich, unten zurück, oben wieder abspielen
+        if (bottom > vh) setVisible(false);
+        else if (bottom > edge + vh * 0.1) setVisible(true);
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(() => update());
