@@ -1,78 +1,57 @@
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-// Leichte Bewegung, sobald das Bild ins Fenster scrollt: von 98 % auf
-// 100 % Größe und ein kleines Stück von rechts, ohne Einblenden. Sobald das
-// Bild die Kopfleiste oben oder den unteren Fensterrand erreicht, läuft die
-// Animation rückwärts. Bilder einer Reihe bewegen sich gleichzeitig.
-// Bei "Bewegung reduzieren" im System bleibt das Bild ruhig.
-export function RevealImage({ className = "", alt, ...props }: ImageProps) {
+const MIN_SCALE = 0.98; // Größe am Rand des sichtbaren Bereichs
+const SHIFT_X = 6; // px nach rechts am Rand des sichtbaren Bereichs
+
+// Größe und Lage hängen direkt von der Position im Fenster ab: steht die
+// Bildmitte genau in der Mitte des sichtbaren Bereichs (zwischen Kopfleiste
+// und unterem Fensterrand), ist das Bild bei 100 % und an seinem Platz. Je
+// weiter es zum oberen oder unteren Rand wandert, desto kleiner wird es (bis
+// 98 %) und desto weiter rückt es nach rechts (bis 6 px). Bei "Bewegung
+// reduzieren" im System bleibt das Bild ruhig.
+export function RevealImage({ alt, ...props }: ImageProps) {
   const ref = useRef<HTMLImageElement>(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const img = ref.current;
     if (!img) return;
-    // Bei reduzierter Bewegung greifen die Ausgangswerte unten nicht (motion-safe)
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Gemessen wird die Karte, nicht das gerade skalierte/verschobene Bild.
-    // Das Bild sitzt oben in der Karte, seine Höhe ändert sich nicht.
+    // Gemessen wird die Karte, nicht das skalierte/verschobene Bild. Das Bild
+    // sitzt oben in der Karte, seine Höhe ändert sich nicht.
     const box = img.parentElement ?? img;
-    let lastY = window.scrollY;
+    const header = document.querySelector("header");
     let frame = 0;
 
-    const update = (initial = false) => {
+    const update = () => {
       frame = 0;
-      const y = window.scrollY;
-      const down = y > lastY;
-      lastY = y;
+      const edge = Math.max(header?.getBoundingClientRect().bottom ?? 0, 0);
       const vh = window.innerHeight;
-      // Oben gilt die Unterkante der festen Kopfleiste als Rand
-      const edge = Math.max(
-        document.querySelector("header")?.getBoundingClientRect().bottom ?? 0,
-        0,
-      );
-      const top = box.getBoundingClientRect().top;
-      const bottom = top + img.offsetHeight;
+      const h = img.offsetHeight;
+      const center = box.getBoundingClientRect().top + h / 2;
+      const mid = (edge + vh) / 2;
+      // 0 in der Mitte, 1 sobald das Bild ganz aus dem sichtbaren Bereich ist
+      const reach = (vh - edge) / 2 + h / 2;
+      const t = Math.min(Math.abs(center - mid) / reach, 1);
 
-      if (initial) {
-        setVisible(top < vh * 0.9 && bottom > edge + vh * 0.1);
-      } else if (down) {
-        // Runterscrollen: oben zurückspielen, sobald die Oberkante des Bildes
-        // die Kopfleiste erreicht; unten abspielen, sobald das Bild gut 10 %
-        // ins Fenster gekommen ist
-        if (top < edge) setVisible(false);
-        else if (top < vh * 0.9) setVisible(true);
-      } else {
-        // Hochscrollen: spiegelbildlich, unten zurück, oben wieder abspielen
-        if (bottom > vh) setVisible(false);
-        else if (bottom > edge + vh * 0.1) setVisible(true);
-      }
+      img.style.scale = String(1 - (1 - MIN_SCALE) * t);
+      img.style.translate = `${SHIFT_X * t}px 0`;
     };
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(() => update());
+      if (!frame) frame = requestAnimationFrame(update);
     };
 
-    frame = requestAnimationFrame(() => update(true));
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
-  return (
-    <Image
-      ref={ref}
-      alt={alt}
-      className={`transition-[translate,scale] duration-1000 ease-out motion-reduce:transition-none ${
-        visible
-          ? "translate-x-0 scale-100"
-          : "motion-safe:translate-x-1.5 motion-safe:scale-[0.98]"
-      } ${className}`}
-      {...props}
-    />
-  );
+  return <Image ref={ref} alt={alt} {...props} />;
 }
