@@ -4,12 +4,21 @@ import Link from "next/link";
 import { BrandHero } from "@/components/BrandHero";
 import { RevealImage } from "@/components/RevealImage";
 import { ScrollPanImage } from "@/components/ScrollPanImage";
+import { VehicleGallery, type GalleryPhoto } from "@/components/VehicleGallery";
 import { pageMetadata } from "@/lib/seo";
 import image04 from "@/public/fahrer_01.webp";
 import bus20 from "@/public/fahrzeuge/bus_20.webp";
 import bus22 from "@/public/fahrzeuge/bus_22.webp";
 import bus49 from "@/public/fahrzeuge/bus_49.webp";
+import bus49photo1 from "@/public/fahrzeuge/bus_49_01.webp";
+import bus49photo2 from "@/public/fahrzeuge/bus_49_02.webp";
+import bus49photo3 from "@/public/fahrzeuge/bus_49_03.webp";
+import bus49photo4 from "@/public/fahrzeuge/bus_49_04.webp";
 import bus58 from "@/public/fahrzeuge/bus_58.webp";
+import bus58photo1 from "@/public/fahrzeuge/bus_58_01.webp";
+import bus58photo2 from "@/public/fahrzeuge/bus_58_02.webp";
+import bus58photo3 from "@/public/fahrzeuge/bus_58_03.webp";
+import bus58photo4 from "@/public/fahrzeuge/bus_58_04.webp";
 import bus76 from "@/public/fahrzeuge/bus_76.webp";
 import bus90 from "@/public/fahrzeuge/bus_90.webp";
 import bus92 from "@/public/fahrzeuge/bus_92.webp";
@@ -34,6 +43,8 @@ type Vehicle = {
   name: string;
   image: StaticImageData;
   alt: string;
+  // Mit Fotos wird die Karte anklickbar und öffnet die Galerie
+  photos?: GalleryPhoto[];
 };
 
 const fleet: {
@@ -74,12 +85,48 @@ const fleet: {
         name: "Einstöckiger Reisebus",
         image: bus49,
         alt: "Weißer einstöckiger Reisebus mit 49 Plätzen",
+        photos: [
+          {
+            image: bus49photo1,
+            alt: "Sitzreihen mit blauen Polstern, Blick nach vorn",
+          },
+          {
+            image: bus49photo2,
+            alt: "Blick durch den Gang nach hinten, Sitze mit Sicherheitsgurten",
+          },
+          {
+            image: bus49photo3,
+            alt: "Bord-WC am Einstieg",
+          },
+          {
+            image: bus49photo4,
+            alt: "Instrumente am Fahrerplatz",
+          },
+        ],
       },
       {
         seats: 58,
         name: "Einstöckiger Reisebus",
         image: bus58,
         alt: "Weißer einstöckiger Reisebus von Heeß mit 58 Plätzen",
+        photos: [
+          {
+            image: bus58photo1,
+            alt: "Sitzreihen mit dunklen Polstern, Blick durch den Gang",
+          },
+          {
+            image: bus58photo2,
+            alt: "Fahrerplatz mit Lenkrad und Armaturen",
+          },
+          {
+            image: bus58photo3,
+            alt: "Einstieg mit Stufen",
+          },
+          {
+            image: bus58photo4,
+            alt: "Bord-WC mit Waschbecken",
+          },
+        ],
       },
     ],
   },
@@ -171,7 +218,7 @@ export default function FuhrparkPage() {
                 {category.vehicles.map((vehicle) => (
                   <li
                     key={vehicle.seats}
-                    className="flex flex-col overflow-hidden rounded-[24px] bg-sand"
+                    className="group relative flex flex-col overflow-hidden rounded-[24px] bg-sand"
                   >
                     <RevealImage
                       src={vehicle.image}
@@ -185,7 +232,15 @@ export default function FuhrparkPage() {
                       </span>
                       <span className="text-lg text-navy">Plätze</span>
                     </div>
-                    <p className="mt-1 px-6 pb-6 text-muted">{vehicle.name}</p>
+                    <div className="mt-1 flex flex-wrap items-center justify-between gap-3 px-6 pb-6">
+                      <p className="text-muted">{vehicle.name}</p>
+                      {vehicle.photos && (
+                        <VehicleGallery
+                          title={`${vehicle.name}, ${vehicle.seats} Plätze`}
+                          photos={vehicle.photos}
+                        />
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>
