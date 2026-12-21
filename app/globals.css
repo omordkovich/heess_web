@@ -12,6 +12,8 @@
   --muted: #5b6774;
 }
 
+/* --font-outfit und --font-fraunces setzt next/font in app/layout.tsx. Die IDE
+   kennt sie deshalb nicht, daher die noinspection-Hinweise */
 @theme inline {
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
@@ -22,7 +24,9 @@
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  /*noinspection CssUnresolvedCustomProperty*/
   --font-sans: var(--font-outfit);
+  /*noinspection CssUnresolvedCustomProperty*/
   --font-serif: var(--font-fraunces);
 }
 
@@ -33,10 +37,18 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
+  /*noinspection CssUnresolvedCustomProperty*/
   font-family: var(--font-outfit), system-ui, sans-serif;
 }
 
 ::selection {
   background: #d6e8f8;
   color: var(--navy);
+}
+
+/* 404-Seite: Der Bus fährt von rechts vor */
+@keyframes bus-arrive {
+  from {
+    transform: translateX(70%);
+  }
 }
