@@ -6,7 +6,7 @@ import { ScrollPanImage } from "@/components/ScrollPanImage";
 // Statisch importiert: die URL enthält einen Hash des Inhalts, ein neu
 // gespeichertes Bild wird daher nie aus einem Cache alt ausgeliefert
 import image01 from "@/public/reisebus-front.webp";
-import image02 from "@/public/mechaniker-busmotor.webp";
+import image02 from "@/public/busfahrer-lenkrad.webp";
 import image03 from "@/public/reisebus-email-heess.webp";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -190,7 +190,7 @@ export default function Home() {
           <div className="relative min-h-72 overflow-hidden md:order-last md:min-h-full">
             <ScrollPanImage
               src={image02}
-              alt="Mechaniker arbeitet am Motor eines Reisebusses"
+              alt="Hand eines Busfahrers am Lenkrad eines Reisebusses"
               fill
               sizes="(min-width: 1280px) 512px, (min-width: 768px) 40vw, 100vw"
               className="object-cover"

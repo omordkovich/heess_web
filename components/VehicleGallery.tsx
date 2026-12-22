@@ -121,9 +121,10 @@ export function VehicleGallery({ title, photos }: VehicleGalleryProps) {
           </div>
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-navy-deep">
+            {/* Index als Schlüssel, weil Platzhalter mehrfach vorkommen */}
             {photos.map((photo, i) => (
               <Image
-                key={photo.image.src}
+                key={i}
                 src={photo.image}
                 alt={photo.alt}
                 aria-hidden={i !== index}
@@ -147,7 +148,7 @@ export function VehicleGallery({ title, photos }: VehicleGalleryProps) {
             </button>
             <ul className="flex min-w-0 flex-1 gap-2 sm:gap-3">
               {photos.map((photo, i) => (
-                <li key={photo.image.src} className="min-w-0 flex-1">
+                <li key={i} className="min-w-0 flex-1">
                   <button
                     type="button"
                     aria-label={`Foto ${i + 1} groß anzeigen: ${photo.alt}`}

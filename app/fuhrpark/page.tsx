@@ -22,6 +22,10 @@ import bus58photo4 from "@/public/fahrzeuge/bus_58_04.webp";
 import bus76 from "@/public/fahrzeuge/bus_76.webp";
 import bus90 from "@/public/fahrzeuge/bus_90.webp";
 import bus92 from "@/public/fahrzeuge/bus_92.webp";
+import bus92photo1 from "@/public/fahrzeuge/bus_92_01.webp";
+import bus92photo2 from "@/public/fahrzeuge/bus_92_02.webp";
+import bus92photo3 from "@/public/fahrzeuge/bus_92_03.webp";
+import placeholderImage from "@/public/fahrzeuge/platzhalter.webp";
 
 export const metadata: Metadata = pageMetadata({
   title: "Reisebus & Sprinter mit Fahrer mieten",
@@ -47,6 +51,13 @@ type Vehicle = {
   photos?: GalleryPhoto[];
 };
 
+// Platzhalter, bis es echte Fotos gibt
+const placeholder: GalleryPhoto = {
+  image: placeholderImage,
+  alt: "Platzhalterbild, Foto folgt",
+};
+const placeholders = Array<GalleryPhoto>(4).fill(placeholder);
+
 const fleet: {
   id: string;
   title: string;
@@ -65,12 +76,14 @@ const fleet: {
         name: "Sprinter",
         image: bus20,
         alt: "Weißer Sprinter Kleinbus mit 20 Plätzen",
+        photos: placeholders,
       },
       {
         seats: 22,
         name: "Sprinter",
         image: bus22,
         alt: "Schwarzer Sprinter Kleinbus mit 22 Plätzen",
+        photos: placeholders,
       },
     ],
   },
@@ -141,18 +154,35 @@ const fleet: {
         name: "Doppelstöckiger Reisebus",
         image: bus76,
         alt: "Weiß-schwarzer doppelstöckiger Reisebus mit 76 Plätzen",
+        photos: placeholders,
       },
       {
         seats: 90,
         name: "Doppelstöckiger Reisebus",
         image: bus90,
         alt: "Weiß-schwarzer doppelstöckiger Reisebus von Heeß mit 90 Plätzen",
+        photos: placeholders,
       },
       {
         seats: 92,
         name: "Doppelstöckiger Reisebus",
         image: bus92,
         alt: "Weiß-schwarzer doppelstöckiger Reisebus von Heeß mit 92 Plätzen",
+        photos: [
+          {
+            image: bus92photo1,
+            alt: "Sitzreihen mit hellen Kopfteilen, Blick durch den Gang",
+          },
+          {
+            image: bus92photo2,
+            alt: "Mittelgang mit Sitzreihen auf beiden Seiten",
+          },
+          {
+            image: bus92photo3,
+            alt: "Sitzgruppen mit Tischen",
+          },
+          placeholder,
+        ],
       },
     ],
   },
