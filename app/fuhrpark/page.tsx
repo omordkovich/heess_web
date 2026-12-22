@@ -247,6 +247,9 @@ export default function FuhrparkPage() {
             </section>
           ))}
         </div>
+        <p className="mt-6 text-sm text-muted">
+          Die Bilder der Fahrzeuge sind beispielhaft.
+        </p>
         <p className="mt-8 text-lg text-navy">
           Sprechen Sie mit unseren Mitarbeitern. Wir finden ganz sicher für
           jeden Anlass das richtige Fahrzeug.

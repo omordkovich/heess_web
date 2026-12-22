@@ -5,9 +5,9 @@ import { ScrollFrameAnimation } from "@/components/ScrollFrameAnimation";
 import { ScrollPanImage } from "@/components/ScrollPanImage";
 // Statisch importiert: die URL enthält einen Hash des Inhalts, ein neu
 // gespeichertes Bild wird daher nie aus einem Cache alt ausgeliefert
-import image01 from "@/public/reisebus-heess-reisen.webp";
-import image02 from "@/public/werkstatt-bus-kontrolle.webp";
-import image03 from "@/public/kundenservice-heess-reisen.webp";
+import image01 from "@/public/reisebus-front.webp";
+import image02 from "@/public/mechaniker-busmotor.webp";
+import image03 from "@/public/reisebus-email-heess.webp";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -162,7 +162,7 @@ export default function Home() {
           <div className="relative min-h-72 overflow-hidden md:min-h-full">
             <ScrollPanImage
               src={image03}
-              alt="Mitarbeiterin mit Headset im Kundenservice"
+              alt="Reisebus mit der Aufschrift info@heess-reisen.de"
               fill
               sizes="(min-width: 1280px) 512px, (min-width: 768px) 40vw, 100vw"
               className="object-cover"
@@ -190,7 +190,7 @@ export default function Home() {
           <div className="relative min-h-72 overflow-hidden md:order-last md:min-h-full">
             <ScrollPanImage
               src={image02}
-              alt="Mechaniker prüft den Motor eines Fahrzeugs"
+              alt="Mechaniker arbeitet am Motor eines Reisebusses"
               fill
               sizes="(min-width: 1280px) 512px, (min-width: 768px) 40vw, 100vw"
               className="object-cover"
@@ -225,7 +225,7 @@ export default function Home() {
           <div className="relative min-h-72 overflow-hidden md:min-h-full">
             <ScrollPanImage
               src={image01}
-              alt="Reisebus der Heess Reisen GmbH"
+              alt="Front und Vorderrad eines weißen Reisebusses"
               fill
               sizes="(min-width: 1280px) 512px, (min-width: 768px) 40vw, 100vw"
               className="object-cover"

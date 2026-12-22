@@ -96,7 +96,7 @@ export function VehicleGallery({ title, photos }: VehicleGalleryProps) {
       >
         {/* Breite so begrenzt, dass großes Bild und Bildleiste zusammen in
             die Fensterhöhe passen */}
-        <div className="w-[min(100%,64rem,max(26rem,calc((100dvh-6.5rem)*1.05)))] rounded-[24px] border border-white/10 bg-navy/95 p-3 shadow-[0_24px_48px_rgba(7,25,44,0.35)] sm:p-4">
+        <div className="w-[min(100%,64rem,max(26rem,calc((100dvh-8.5rem)*1.05)))] rounded-[24px] border border-white/10 bg-navy/95 p-3 shadow-[0_24px_48px_rgba(7,25,44,0.35)] sm:p-4">
           <div className="flex items-center justify-between gap-4 pb-3 pl-2">
             <h4 id={titleId} className="font-serif text-lg sm:text-xl">
               {title}
@@ -179,6 +179,10 @@ export function VehicleGallery({ title, photos }: VehicleGalleryProps) {
               <Icon path="M9 5l7 7-7 7" />
             </button>
           </div>
+
+          <p className="mt-3 text-center text-sm text-white/70">
+            Die Bilder sind beispielhaft.
+          </p>
         </div>
       </dialog>
     </>
